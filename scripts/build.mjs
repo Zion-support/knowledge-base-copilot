@@ -20,7 +20,7 @@ for(const [lang,l] of Object.entries(data)){
   '<label for="q">'+question+'</label><input id="q" type="text" autocomplete="off" placeholder="'+questionPlaceholder+'">',
   '<button id="ask" type="button">'+go+'</button><div id="out" role="status" aria-live="polite" data-result="'+result+'" data-index="'+index+'" data-empty="'+gap+'" data-contact="'+contact+'"></div></section>',
   '<p><a id="directory-return" href="'+network+'directory-'+l.directory+'.html" hreflang="'+lang+'">'+dir+'</a></p>',
-  '<p id="exercise-language-label">'+esc(l.exerciseLanguage)+'</p><nav aria-labelledby="exercise-language-label">'+exerciseLinks.join('')+'</nav>',
+  '<p id="exercise-language-label" aria-hidden="true">'+esc(l.exerciseLanguage)+'</p><nav aria-label="'+esc(l.exerciseLanguage)+'">'+exerciseLinks.join('')+'</nav>',
   '</main><footer><p><a href="'+site+'/apps/">← '+hub+'</a> · <a href="'+repo+'">GitHub</a> · <a href="'+site+'/rag-forge/">RAG Forge</a></p></footer>',
   '<script>'+runtime+'</script>','</body>','</html>',''].join('\n');
  const out=new URL('../'+(route(l)||'index.html'),import.meta.url);

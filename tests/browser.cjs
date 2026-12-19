@@ -68,8 +68,14 @@ async function run(){
     assert.equal(await page.locator('link[rel=alternate][hreflang="'+k+'"]').getAttribute('href'),url(v));
    }
    // Keyboard continues from the existing directory return to the new in-exercise links.
-   const exercise=page.locator('nav[aria-labelledby=exercise-language-label]');
-   assert.equal(await page.locator('#exercise-language-label').innerText(),l.exerciseLanguage);
+   const exercise=page.getByRole('navigation',{name:l.exerciseLanguage,exact:true});
+   const label=page.locator('#exercise-language-label');
+   assert.equal(await label.isVisible(),true);
+   assert.equal(await label.getAttribute('aria-hidden'),'true');
+   assert.equal(await label.innerText(),l.exerciseLanguage);
+   assert.equal(await exercise.count(),1);
+   const accessibility=await page.locator('main').ariaSnapshot();
+   assert.equal(accessibility.split(l.exerciseLanguage).length-1,1);
    const targets=Object.entries(data).filter(([k])=>k!==lang);
    assert.equal(await exercise.locator('a').count(),targets.length);
    for(const [k,v] of targets)
@@ -114,7 +120,7 @@ async function run(){
    assert.equal(new URL(page.url()).hash,'');
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    assert(network.every(x=>Object.hasOwn(html,x)||x===directory));
-   console.log(lang+' '+width+'px: 11 matching cases, no network, native exercise '+lang+' → '+target+' focus/empty fields; original header locale preserved');
+   console.log(lang+' '+width+'px: 11 matching cases, no network, native exercise '+lang+' → '+target+' focus/empty fields; one accessible exercise label; original header locale preserved');
    await page.close();
   }
  }finally{await browser.close();}
