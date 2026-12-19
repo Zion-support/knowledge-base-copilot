@@ -74,7 +74,23 @@ async function run(){
    assert.equal(await exercise.locator('a').count(),targets.length);
    for(const [k,v] of targets)
     assert.equal(await exercise.locator('a[hreflang="'+k+'"]').evaluate(e=>e.href),url(v)+'#snippet-check');
-   await page.waitForFunction(()=>document.activeElement?.id==='directory-return',undefined,{timeout:5000});
+   // A fresh public entry is independent of history focus in the intercepted directory fixture.
+   // Observe the browser's fragment focus first, then traverse the prior controls with Tab.
+   await page.goto('about:blank');
+   assert.equal((await page.goto(url(l)+'#snippet-check')).status(),200);
+   await page.waitForFunction(()=>document.activeElement?.id==='snippet-check',undefined,{timeout:5000});
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'kb');
+   await page.locator('#kb').fill('Receiving requires a label.');
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'q');
+   await page.locator('#q').fill('receiving');
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'ask');
+   await page.keyboard.press('Enter');
+   assert.equal(await page.locator('#out').getAttribute('data-article'),'1');
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'directory-return');
    const localeKeys=Object.keys(data);
    const target=localeKeys[(localeKeys.indexOf(lang)+1)%localeKeys.length];
    const destination=url(data[target])+'#snippet-check';
