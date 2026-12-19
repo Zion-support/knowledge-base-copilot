@@ -1,0 +1,76 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const data=require('../scripts/locales.json');
+const site='https://ziontechgroup.com';
+const base=site+'/knowledge-base-copilot/';
+const url=l=>base+(l.route?'index-'+l.route+'.html':'');
+const html=Object.fromEntries(Object.values(data).map(l=>[url(l),fs.readFileSync(path.join(__dirname,'..',l.route?'index-'+l.route+'.html':'index.html'),'utf8')]));
+const long='receiving '+'x'.repeat(320)+' tail';
+const scenarios=[
+ ['', '',-1,'',''],
+ ['RECEIVING requires a label.','receiving',1,'70','RECEIVING requires a label.'],
+ ['Cooling is separate.\n\nRouter queue evidence.','router queue',2,'80','Router queue evidence.'],
+ ['Primary uses spare.\n\nAlternate uses spare.','spare',1,'70','Primary uses spare.'],
+ ['The sensor is fictional.','sensor sensor sensor sensor',1,'95','The sensor is fictional.'],
+ ['A serialnumber is an identifier.','serial',1,'70','A serialnumber is an identifier.'],
+ ['Use a fan.','fan',-1,'',''],
+ ['Notice: entrée.','entree',-1,'',''],
+ [long,'receiving',1,'70',long.slice(0,300)],
+ ['<case-note>Maintained service</case-note>','maintained',1,'70','<case-note>Maintained service</case-note>'],
+ ['Test queue note.\n\n\nAnother note.','another',2,'70','Another note.']
+];
+async function run(){
+ const browser=await chromium.launch();
+ try{
+  for(const width of [390,1366])for(const [lang,l] of Object.entries(data)){
+   const page=await browser.newPage({viewport:{width,height:768}});
+   const directory=site+'/zion-app-network/directory-'+l.directory+'.html';
+   const network=[];
+   await page.route('**/*',r=>{
+    const u=r.request().url();network.push(u);
+    if(html[u])return r.fulfill({contentType:'text/html; charset=utf-8',body:html[u]});
+    if(u===directory)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Directory fixture</h1></html>'});
+    return r.abort();
+   });
+   assert.equal((await page.goto(url(l)+'#snippet-check')).status(),200);
+   await page.waitForFunction(()=>document.activeElement?.id==='snippet-check',undefined,{timeout:5000});
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url(l));
+   assert.equal(await page.locator('nav [aria-current=page]').getAttribute('hreflang'),lang);
+   assert.equal(await page.locator('form,iframe,script[src]').count(),0);
+   assert.equal(await page.locator('label[for=kb]').innerText(),l.copy[3]);
+   assert.equal(await page.locator('label[for=q]').innerText(),l.copy[5]);
+   assert.equal(await page.locator('#out').innerText(),'');
+   assert.equal(await page.locator('#kb').inputValue(),'');
+   assert.equal(await page.locator('#q').inputValue(),'');
+   for(const id of ['kb','q','ask']){
+    await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('id'),id);
+   }
+   const before=network.length;
+   for(const [j,[kb,q,article,score,excerpt]] of scenarios.entries()){
+    await page.locator('#kb').fill(kb);await page.locator('#q').fill(q);
+    await page.locator('#ask').press(j%2?'Space':'Enter');
+    const out=page.locator('#out');
+    assert.equal(await out.getAttribute('data-article'),article===-1?'':String(article));
+    assert.equal(await out.getAttribute('data-score'),score);
+    assert.equal(await out.textContent(),article===-1?l.copy[10]+'\n\n'+l.copy[11]+': commercial@ziontechgroup.com':l.copy[8]+' '+article+':\n'+excerpt+'...\n\n'+l.copy[9]+': '+score+'%');
+    assert.equal(await out.locator('case-note').count(),0);
+    assert.equal(await page.locator(':focus').getAttribute('id'),'ask');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);
+   }
+   assert.equal(network.length,before);
+   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),directory);
+   await Promise.all([page.waitForURL(directory),page.keyboard.press('Enter')]);assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   await page.goBack();
+   for(const [k,v] of Object.entries(data)){
+    assert.equal(await page.locator('nav a[hreflang="'+k+'"]').evaluate(e=>e.href),url(v));
+    assert.equal(await page.locator('link[rel=alternate][hreflang="'+k+'"]').getAttribute('href'),url(v));
+   }
+   assert(network.every(x=>Object.hasOwn(html,x)||x===directory));
+   console.log(lang+' '+width+'px: 11 matching cases, no network, native keyboard/locale OK');
+   await page.close();
+  }
+ }finally{await browser.close();}
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,21 @@
+(() => {
+ const d=document;
+ d.getElementById('ask').addEventListener('click',()=>{
+  const kb=d.getElementById('kb').value,q=d.getElementById('q').value.toLowerCase();
+  const arts=kb.split(/\n\n+/).filter(Boolean);
+  let best=-1,bs=0;
+  arts.forEach((a,i)=>{
+   const s=q.split(/\s+/).filter(w=>w.length>3&&a.toLowerCase().includes(w)).length;
+   if(s>bs){bs=s;best=i;}
+  });
+  const out=d.getElementById('out');
+  if(best>=0&&bs>0){
+   const raw=arts[best].slice(0,300),score=Math.min(95,60+bs*10);
+   out.dataset.article=String(best+1);out.dataset.score=String(score);
+   out.textContent=out.dataset.result+' '+(best+1)+':\n'+raw+'...\n\n'+out.dataset.index+': '+score+'%';
+  }else{
+   out.dataset.article='';out.dataset.score='';
+   out.textContent=out.dataset.empty+'\n\n'+out.dataset.contact+': commercial@ziontechgroup.com';
+  }
+ });
+})();
