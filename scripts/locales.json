@@ -1,0 +1,117 @@
+{
+  "en": {
+    "route": "",
+    "directory": "en",
+    "language": "English",
+    "copy": [
+      "Knowledge Base Copilot",
+      "Find a matching excerpt",
+      "Use fictional or public snippets only. This local demo matches literal words and shows an excerpt. It does not generate an answer, verify a citation or access a knowledge base. The match score is not confidence or proof.",
+      "Article snippets",
+      "Paste two or three public or fictional snippets…",
+      "Question",
+      "Your question",
+      "Find excerpt",
+      "Matching article",
+      "Illustrative match score",
+      "No matching article was found. In a real workflow, have the owner confirm the gap before drafting anything new.",
+      "Knowledge-base implementation",
+      "Languages",
+      "Back to the app directory",
+      "Zion App Network"
+    ],
+    "hint": "Separate snippets with a blank line. Inputs stay on this page and are not saved or sent."
+  },
+  "pt-BR": {
+    "route": "pt-br",
+    "directory": "pt",
+    "language": "Português (Brasil)",
+    "copy": [
+      "Busca de trechos da base de conhecimento",
+      "Encontre um trecho correspondente",
+      "Use somente trechos fictícios ou públicos. Esta demonstração local compara palavras literalmente e mostra um trecho. Não gera resposta, verifica citações nem acessa uma base de conhecimento. O índice de correspondência não mede confiança nem comprova uma resposta.",
+      "Trechos de artigos",
+      "Cole dois ou três trechos públicos ou fictícios…",
+      "Pergunta",
+      "Sua pergunta",
+      "Buscar trecho",
+      "Artigo correspondente",
+      "Índice ilustrativo de correspondência",
+      "Nenhum artigo correspondente foi encontrado. Num fluxo real, peça à pessoa responsável que confirme a lacuna antes de redigir algo novo.",
+      "Implantação de base de conhecimento",
+      "Idiomas",
+      "Voltar ao diretório de apps",
+      "Rede de Apps Zion"
+    ],
+    "hint": "Separe os trechos por uma linha em branco. Os dados ficam só nesta página, sem armazenamento ou envio."
+  },
+  "es": {
+    "route": "es",
+    "directory": "es",
+    "language": "Español",
+    "copy": [
+      "Búsqueda de fragmentos de conocimiento",
+      "Encontrar un fragmento que coincida",
+      "Usa solo fragmentos ficticios o públicos. Esta demostración local busca palabras literales y muestra un fragmento. No genera respuestas, verifica citas ni accede a una base de conocimiento. El índice de coincidencia no mide la confianza ni demuestra una respuesta.",
+      "Fragmentos de artículos",
+      "Pega dos o tres fragmentos públicos o ficticios…",
+      "Pregunta",
+      "Tu pregunta",
+      "Buscar fragmento",
+      "Artículo coincidente",
+      "Índice ilustrativo de coincidencia",
+      "No se encontró un artículo coincidente. En un flujo real, pide a la persona responsable que confirme la carencia antes de redactar algo nuevo.",
+      "Implantación de bases de conocimiento",
+      "Idiomas",
+      "Volver al directorio de apps",
+      "Red de apps Zion"
+    ],
+    "hint": "Separa los fragmentos con una línea en blanco. Los datos se quedan en la página y no se guardan ni se envían."
+  },
+  "fr": {
+    "route": "fr",
+    "directory": "fr",
+    "language": "Français",
+    "copy": [
+      "Recherche dans des extraits de connaissances",
+      "Trouver un extrait correspondant",
+      "Utilisez uniquement des extraits fictifs ou publics. Cette démonstration locale recherche des mots à l’identique et affiche un extrait. Elle ne génère pas de réponse, ne vérifie pas de citation et n’accède à aucune base de connaissances. Le score de correspondance n’est ni un indice de confiance ni une preuve.",
+      "Extraits d’articles",
+      "Collez deux ou trois extraits publics ou fictifs…",
+      "Question",
+      "Votre question",
+      "Rechercher un extrait",
+      "Article correspondant",
+      "Score de correspondance indicatif",
+      "Aucun article correspondant n’a été trouvé. En pratique, demandez à la personne responsable de confirmer le manque avant de rédiger un nouvel article.",
+      "Mise en place d’une base de connaissances",
+      "Langues",
+      "Revenir à l’annuaire d’applications",
+      "Réseau d’applications Zion"
+    ],
+    "hint": "Séparez les extraits par une ligne vide. La saisie reste sur la page et n’est ni enregistrée ni transmise."
+  },
+  "de": {
+    "route": "de",
+    "directory": "de",
+    "language": "Deutsch",
+    "copy": [
+      "Auszugssuche für Wissensartikel",
+      "Passenden Auszug suchen",
+      "Verwenden Sie nur fiktive oder öffentliche Auszüge. Dieses lokale Beispiel sucht nach wörtlichen Treffern und zeigt einen Auszug an. Es erzeugt keine Antworten, prüft keine Quellenangaben und greift auf keine Wissensdatenbank zu. Der Trefferwert ist weder ein Vertrauenswert noch ein Nachweis.",
+      "Artikelauszüge",
+      "Zwei oder drei öffentliche oder fiktive Auszüge einfügen…",
+      "Frage",
+      "Ihre Frage",
+      "Auszug suchen",
+      "Passender Artikel",
+      "Beispielhafter Trefferwert",
+      "Kein passender Artikel gefunden. Lassen Sie im tatsächlichen Ablauf die Lücke bestätigen, bevor Sie einen neuen Artikel verfassen.",
+      "Einführung einer Wissensdatenbank",
+      "Sprachen",
+      "Zurück zum App-Verzeichnis",
+      "Zion-App-Netzwerk"
+    ],
+    "hint": "Trennen Sie die Auszüge mit einer Leerzeile. Die Eingaben bleiben auf dieser Seite und werden weder gespeichert noch gesendet."
+  }
+}

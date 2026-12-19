@@ -1,1 +1,46 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Knowledge Base Copilot</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:2rem}h1{color:#58a6ff}a{color:#58a6ff}textarea,input{width:100%;padding:.5rem;margin:.2rem 0}button{background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px}#out{margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style></head><body><h1>📚 Knowledge Base Copilot</h1><p>Paste KB articles, then ask a question — answers with citations.</p><textarea id="kb" rows="4" placeholder="Paste 2-3 KB article snippets..."></textarea><input id="q" placeholder="Your question"><button onclick="go()">Ask</button><div id="out"></div><script>function go(){const kb=document.getElementById('kb').value,q=document.getElementById('q').value.toLowerCase();const arts=kb.split(/\n\n+/).filter(Boolean);let best=-1,bs=0;arts.forEach((a,i)=>{const s=q.split(/\s+/).filter(w=>w.length>3&&a.toLowerCase().includes(w)).length;if(s>bs){bs=s;best=i}});document.getElementById('out').textContent=best>=0&&bs>0?`Answer grounded in Article ${best+1} [citation]:\n${arts[best].slice(0,300)}...\n\nConfidence: ${Math.min(95,60+bs*10)}%`:'No matching article found — this is a knowledge gap. Consider drafting a new article.\n\nDeploy on your real KB: commercial@ziontechgroup.com'}</script><p><a href="https://ziontechgroup.com/apps/">← Zion App Network</a> · <a href="https://github.com/Zion-support/knowledge-base-copilot">GitHub</a> · <a href="https://ziontechgroup.com/rag-forge/">RAG Forge</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Base Copilot | Zion Tech Group</title>
+<meta name="description" content="Use fictional or public snippets only. This local demo matches literal words and shows an excerpt. It does not generate an answer, verify a citation or access a knowledge base. The match score is not confidence or proof.">
+<link rel="canonical" href="https://ziontechgroup.com/knowledge-base-copilot/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/knowledge-base-copilot/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/knowledge-base-copilot/index-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/knowledge-base-copilot/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/knowledge-base-copilot/index-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/knowledge-base-copilot/index-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/knowledge-base-copilot/">
+<style>body{font:16px/1.55 system-ui,sans-serif;margin:auto;max-width:720px;padding:clamp(18px,4vw,32px);background:#0d1117;color:#e6edf3;overflow-wrap:anywhere}h1,a{color:#8dc7ff}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a4d7ff;outline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:8px 16px}nav [aria-current]{font-weight:700}label{display:block;margin-top:14px}textarea,input{box-sizing:border-box;width:100%;padding:.5rem;margin:.2rem 0}button{background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px;margin-top:10px}#out{margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style>
+</head>
+<body>
+<header><h1>Knowledge Base Copilot</h1><p>Use fictional or public snippets only. This local demo matches literal words and shows an excerpt. It does not generate an answer, verify a citation or access a knowledge base. The match score is not confidence or proof.</p><nav aria-label="Languages"><a hreflang="en" lang="en" href="./" aria-current="page">English</a><a hreflang="pt-BR" lang="pt-BR" href="./index-pt-br.html">Português (Brasil)</a><a hreflang="es" lang="es" href="./index-es.html">Español</a><a hreflang="fr" lang="fr" href="./index-fr.html">Français</a><a hreflang="de" lang="de" href="./index-de.html">Deutsch</a></nav></header>
+<main><section aria-labelledby="snippet-check"><h2 id="snippet-check" tabindex="-1">Find a matching excerpt</h2><p id="local-hint">Separate snippets with a blank line. Inputs stay on this page and are not saved or sent.</p><label for="kb">Article snippets</label><textarea id="kb" rows="4" aria-describedby="local-hint" placeholder="Paste two or three public or fictional snippets…"></textarea>
+<label for="q">Question</label><input id="q" type="text" autocomplete="off" placeholder="Your question">
+<button id="ask" type="button">Find excerpt</button><div id="out" role="status" aria-live="polite" data-result="Matching article" data-index="Illustrative match score" data-empty="No matching article was found. In a real workflow, have the owner confirm the gap before drafting anything new." data-contact="Knowledge-base implementation"></div></section>
+<p><a id="directory-return" href="https://ziontechgroup.com/zion-app-network/directory-en.html" hreflang="en">Back to the app directory</a></p>
+</main><footer><p><a href="https://ziontechgroup.com/apps/">← Zion App Network</a> · <a href="https://github.com/Zion-support/knowledge-base-copilot">GitHub</a> · <a href="https://ziontechgroup.com/rag-forge/">RAG Forge</a></p></footer>
+<script>(() => {
+ const d=document;
+ d.getElementById('ask').addEventListener('click',()=>{
+  const kb=d.getElementById('kb').value,q=d.getElementById('q').value.toLowerCase();
+  const arts=kb.split(/\n\n+/).filter(Boolean);
+  let best=-1,bs=0;
+  arts.forEach((a,i)=>{
+   const s=q.split(/\s+/).filter(w=>w.length>3&&a.toLowerCase().includes(w)).length;
+   if(s>bs){bs=s;best=i;}
+  });
+  const out=d.getElementById('out');
+  if(best>=0&&bs>0){
+   const raw=arts[best].slice(0,300),score=Math.min(95,60+bs*10);
+   out.dataset.article=String(best+1);out.dataset.score=String(score);
+   out.textContent=out.dataset.result+' '+(best+1)+':\n'+raw+'...\n\n'+out.dataset.index+': '+score+'%';
+  }else{
+   out.dataset.article='';out.dataset.score='';
+   out.textContent=out.dataset.empty+'\n\n'+out.dataset.contact+': commercial@ziontechgroup.com';
+  }
+ });
+})();</script>
+</body>
+</html>

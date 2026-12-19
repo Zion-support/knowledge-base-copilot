@@ -14,3 +14,6 @@ Part of the [Zion App Network](https://ziontechgroup.com/apps/).
 Related apps: [RAG Forge](https://github.com/Zion-support/rag-forge) · [Knowledge Gap Finder](https://github.com/Zion-support/knowledge-gap-finder) · [Support Copilot](https://github.com/Zion-support/zion-ai-support-copilot) · [Docs Doctor](https://github.com/Zion-support/zion-ai-docs-doctor)
 
 © 2026 Zion Tech Group
+## Local literal excerpt demo
+
+EN, PT-BR, ES, FR and DE are native editions. The browser matches literal query words, shows no more than the first 300 characters from the same original best article, and applies the original first-tie and capped match-score behavior. The score is not confidence; the page does not create answers, validate citations, or read your knowledge base. Use only fictional or public snippets. No app storage, submission or remote API. Regenerate with `node scripts/build.mjs`; verify with `node scripts/build.mjs --check`.
