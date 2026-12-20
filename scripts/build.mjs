@@ -13,6 +13,8 @@ for(const [lang,l] of Object.entries(data)){
  const [title,heading,intro,article,placeholder,question,questionPlaceholder,go,result,index,gap,contact,nav,dir,hub]=l.copy.map(esc);
  const seo=Object.entries(data).map(([k,v])=>'<link rel="alternate" hreflang="'+k+'" href="'+base+route(v)+'">');
  const links=Object.entries(data).map(([k,v])=>'<a hreflang="'+k+'" lang="'+k+'" href="./'+route(v)+'"'+(k===lang?' aria-current="page"':'')+'>'+esc(v.language)+'</a>');
+ const hubUrl=lang==='en'?site+'/apps/':network+'home-'+l.directory+'.html';
+ const hubLang=lang==='en'?'':' hreflang="'+lang+'"';
  const exerciseLinks=Object.entries(data).filter(([k])=>k!==lang).map(([k,v])=>'<a hreflang="'+k+'" lang="'+k+'" href="./'+route(v)+'#snippet-check">'+esc(v.language)+'</a>');
  const html=['<!doctype html>','<html lang="'+lang+'">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width, initial-scale=1">','<title>'+title+' | Zion Tech Group</title>','<meta name="description" content="'+intro+'">','<link rel="canonical" href="'+base+route(l)+'">',...seo,'<link rel="alternate" hreflang="x-default" href="'+base+'">','<style>'+css+'</style>','</head>','<body>',
   '<header><h1>'+title+'</h1><p>'+intro+'</p><nav aria-label="'+nav+'">'+links.join('')+'</nav></header>',
@@ -21,7 +23,7 @@ for(const [lang,l] of Object.entries(data)){
   '<button id="ask" type="button">'+go+'</button><div id="out" role="status" aria-live="polite" data-result="'+result+'" data-index="'+index+'" data-empty="'+gap+'" data-contact="'+contact+'"></div></section>',
   '<p><a id="directory-return" href="'+network+'directory-'+l.directory+'.html" hreflang="'+lang+'">'+dir+'</a></p>',
   '<p id="exercise-language-label" aria-hidden="true">'+esc(l.exerciseLanguage)+'</p><nav aria-label="'+esc(l.exerciseLanguage)+'">'+exerciseLinks.join('')+'</nav>',
-  '</main><footer><p><a href="'+site+'/apps/">← '+hub+'</a> · <a href="'+repo+'">GitHub</a> · <a href="'+site+'/rag-forge/">RAG Forge</a></p></footer>',
+  '</main><footer><p><a href="'+hubUrl+'"'+hubLang+'>← '+hub+'</a> · <a href="'+repo+'">GitHub</a> · <a href="'+site+'/rag-forge/">RAG Forge</a></p></footer>',
   '<script>'+runtime+'</script>','</body>','</html>',''].join('\n');
  const out=new URL('../'+(route(l)||'index.html'),import.meta.url);
  if(process.argv.includes('--check')){if(readFileSync(out,'utf8')!==html)throw Error('Refresh '+out.pathname);}else writeFileSync(out,html);
