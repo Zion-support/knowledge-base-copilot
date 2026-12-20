@@ -37,7 +37,7 @@ async function run(){
    await page.waitForFunction(()=>document.activeElement?.id==='snippet-check',undefined,{timeout:5000});
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url(l));
-   assert.equal(await page.locator('nav [aria-current=page]').getAttribute('hreflang'),lang);
+   assert.equal(await page.locator('header nav [aria-current=page]').getAttribute('hreflang'),lang);
    assert.equal(await page.locator('form,iframe,script[src]').count(),0);
    assert.equal(await page.locator('label[for=kb]').innerText(),l.copy[3]);
    assert.equal(await page.locator('label[for=q]').innerText(),l.copy[5]);
@@ -64,11 +64,63 @@ async function run(){
    await Promise.all([page.waitForURL(directory),page.keyboard.press('Enter')]);assert.equal(await page.locator('html').getAttribute('lang'),lang);
    await page.goBack();
    for(const [k,v] of Object.entries(data)){
-    assert.equal(await page.locator('nav a[hreflang="'+k+'"]').evaluate(e=>e.href),url(v));
+    assert.equal(await page.locator('header nav a[hreflang="'+k+'"]').evaluate(e=>e.href),url(v));
     assert.equal(await page.locator('link[rel=alternate][hreflang="'+k+'"]').getAttribute('href'),url(v));
    }
+   // Keyboard continues from the existing directory return to the new in-exercise links.
+   const exercise=page.getByRole('navigation',{name:l.exerciseLanguage,exact:true});
+   const label=page.locator('#exercise-language-label');
+   assert.equal(await label.isVisible(),true);
+   assert.equal(await label.getAttribute('aria-hidden'),'true');
+   assert.equal(await label.innerText(),l.exerciseLanguage);
+   assert.equal(await exercise.count(),1);
+   const accessibility=await page.locator('main').ariaSnapshot();
+   assert.equal(accessibility.split(l.exerciseLanguage).length-1,1);
+   const targets=Object.entries(data).filter(([k])=>k!==lang);
+   assert.equal(await exercise.locator('a').count(),targets.length);
+   for(const [k,v] of targets)
+    assert.equal(await exercise.locator('a[hreflang="'+k+'"]').evaluate(e=>e.href),url(v)+'#snippet-check');
+   // A fresh public entry is independent of history focus in the intercepted directory fixture.
+   // Observe the browser's fragment focus first, then traverse the prior controls with Tab.
+   await page.goto('about:blank');
+   assert.equal((await page.goto(url(l)+'#snippet-check')).status(),200);
+   await page.waitForFunction(()=>document.activeElement?.id==='snippet-check',undefined,{timeout:5000});
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'kb');
+   await page.locator('#kb').fill('Receiving requires a label.');
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'q');
+   await page.locator('#q').fill('receiving');
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'ask');
+   await page.keyboard.press('Enter');
+   assert.equal(await page.locator('#out').getAttribute('data-article'),'1');
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'directory-return');
+   const localeKeys=Object.keys(data);
+   const target=localeKeys[(localeKeys.indexOf(lang)+1)%localeKeys.length];
+   const destination=url(data[target])+'#snippet-check';
+   for(const [k] of targets){
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator(':focus').getAttribute('hreflang'),k);
+    if(k===target)break;
+   }
+   await Promise.all([page.waitForURL(destination),page.keyboard.press('Enter')]);
+   // Native fragment navigation focuses the heading; no focus script is used.
+   await page.waitForFunction(()=>document.activeElement?.id==='snippet-check',undefined,{timeout:5000});
+   assert.equal(await page.locator('html').getAttribute('lang'),target);
+   assert.equal(await page.locator('#kb').inputValue(),'');
+   assert.equal(await page.locator('#q').inputValue(),'');
+   assert.equal(await page.locator('#out').innerText(),'');
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'kb');
+   // Keep the original top-of-page selector separate and its target fragment-free.
+   const nav=page.locator('header nav a[hreflang="'+lang+'"]');
+   await Promise.all([page.waitForURL(url(l)),nav.press('Enter')]);
+   assert.equal(new URL(page.url()).hash,'');
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
    assert(network.every(x=>Object.hasOwn(html,x)||x===directory));
-   console.log(lang+' '+width+'px: 11 matching cases, no network, native keyboard/locale OK');
+   console.log(lang+' '+width+'px: 11 matching cases, no network, native exercise '+lang+' → '+target+' focus/empty fields; one accessible exercise label; original header locale preserved');
    await page.close();
   }
  }finally{await browser.close();}

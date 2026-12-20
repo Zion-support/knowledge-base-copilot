@@ -3,6 +3,7 @@
     "route": "",
     "directory": "en",
     "language": "English",
+    "exerciseLanguage": "Try the exercise in another language",
     "copy": [
       "Knowledge Base Copilot",
       "Find a matching excerpt",
@@ -26,6 +27,7 @@
     "route": "pt-br",
     "directory": "pt",
     "language": "Português (Brasil)",
+    "exerciseLanguage": "Experimente o exercício em outro idioma",
     "copy": [
       "Busca de trechos da base de conhecimento",
       "Encontre um trecho correspondente",
@@ -49,6 +51,7 @@
     "route": "es",
     "directory": "es",
     "language": "Español",
+    "exerciseLanguage": "Prueba el ejercicio en otro idioma",
     "copy": [
       "Búsqueda de fragmentos de conocimiento",
       "Encontrar un fragmento que coincida",
@@ -72,6 +75,7 @@
     "route": "fr",
     "directory": "fr",
     "language": "Français",
+    "exerciseLanguage": "Essayez l’exercice dans une autre langue",
     "copy": [
       "Recherche dans des extraits de connaissances",
       "Trouver un extrait correspondant",
@@ -95,6 +99,7 @@
     "route": "de",
     "directory": "de",
     "language": "Deutsch",
+    "exerciseLanguage": "Die Übung in einer anderen Sprache ausprobieren",
     "copy": [
       "Auszugssuche für Wissensartikel",
       "Passenden Auszug suchen",
