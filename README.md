@@ -16,7 +16,7 @@ Related apps: [RAG Forge](https://github.com/Zion-support/rag-forge) · [Knowled
 © 2026 Zion Tech Group
 ## Local literal excerpt demo
 
-EN, PT-BR, ES, FR and DE are native editions. The browser matches literal query words, shows no more than the first 300 characters from the same original best article, and applies the original first-tie and capped match-score behavior. The score is not confidence; the page does not create answers, validate citations, or read your knowledge base. Use only fictional or public snippets. No app storage, submission or remote API. Regenerate with `node scripts/build.mjs`; verify with `node scripts/build.mjs --check`.
+EN, PT-BR, ES, FR and DE are native editions. The browser matches literal query words, shows no more than the first 300 characters from the same original best article, and applies the original first-tie and capped match-score behavior. Terms over three characters count by case-insensitive substring, including repeated query terms. The fictional query ‘plan’ matches ‘planet’ and scores 70%, while repeating it four times can reach 95% with no new evidence. A match may be beyond the displayed first 300 characters. Check the complete original manually. The score is not confidence; the page does not create answers, validate citations, or read your knowledge base. Use only fictional or public snippets. No app storage, submission or remote API. Regenerate with `node scripts/build.mjs`; verify with `node scripts/build.mjs --check`.
 
 ## Review recurring support topics
 
