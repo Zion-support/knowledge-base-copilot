@@ -21,7 +21,11 @@
       "Back to the app directory",
       "Zion App Network"
     ],
-    "hint": "Separate snippets with a blank line. Inputs stay on this page and are not saved or sent."
+    "hint": "Separate snippets with a blank line. Inputs stay on this page and are not saved or sent.",
+    "gapHandoff": {
+      "label": "Review recurring support topics with Knowledge Gap Finder",
+      "description": "A missing literal match is not proof of a gap. Compare generic recurring topics with coverage confirmed by your team in a separate local checklist. No snippets, questions or results are transferred."
+    }
   },
   "pt-BR": {
     "route": "pt-br",
@@ -45,7 +49,11 @@
       "Voltar ao diretório de apps",
       "Rede de Apps Zion"
     ],
-    "hint": "Separe os trechos por uma linha em branco. Os dados ficam só nesta página, sem armazenamento ou envio."
+    "hint": "Separe os trechos por uma linha em branco. Os dados ficam só nesta página, sem armazenamento ou envio.",
+    "gapHandoff": {
+      "label": "Revisar temas recorrentes com a ferramenta de lacunas",
+      "description": "A falta de correspondência literal não comprova uma lacuna. Compare temas recorrentes genéricos com a cobertura confirmada pela sua equipe em uma lista de verificação local separada. Nenhum trecho, pergunta ou resultado é transferido."
+    }
   },
   "es": {
     "route": "es",
@@ -69,7 +77,11 @@
       "Volver al directorio de apps",
       "Red de apps Zion"
     ],
-    "hint": "Separa los fragmentos con una línea en blanco. Los datos se quedan en la página y no se guardan ni se envían."
+    "hint": "Separa los fragmentos con una línea en blanco. Los datos se quedan en la página y no se guardan ni se envían.",
+    "gapHandoff": {
+      "label": "Revisar temas recurrentes con la herramienta de brechas",
+      "description": "La falta de coincidencia literal no demuestra una brecha. Compara temas recurrentes genéricos con la cobertura confirmada por tu equipo en una lista de verificación local independiente. No se transfieren fragmentos, preguntas ni resultados."
+    }
   },
   "fr": {
     "route": "fr",
@@ -93,7 +105,11 @@
       "Revenir à l’annuaire d’applications",
       "Réseau d’applications Zion"
     ],
-    "hint": "Séparez les extraits par une ligne vide. La saisie reste sur la page et n’est ni enregistrée ni transmise."
+    "hint": "Séparez les extraits par une ligne vide. La saisie reste sur la page et n’est ni enregistrée ni transmise.",
+    "gapHandoff": {
+      "label": "Examiner les sujets récurrents avec l’outil de repérage des lacunes",
+      "description": "L’absence de correspondance littérale ne prouve pas une lacune. Comparez des sujets récurrents génériques à la couverture confirmée par votre équipe dans une liste de vérification locale distincte. Aucun extrait, aucune question ni aucun résultat n’est transféré."
+    }
   },
   "de": {
     "route": "de",
@@ -117,6 +133,10 @@
       "Zurück zum App-Verzeichnis",
       "Zion-App-Netzwerk"
     ],
-    "hint": "Trennen Sie die Auszüge mit einer Leerzeile. Die Eingaben bleiben auf dieser Seite und werden weder gespeichert noch gesendet."
+    "hint": "Trennen Sie die Auszüge mit einer Leerzeile. Die Eingaben bleiben auf dieser Seite und werden weder gespeichert noch gesendet.",
+    "gapHandoff": {
+      "label": "Wiederkehrende Themen mit der Lückenprüfung prüfen",
+      "description": "Ein fehlender wörtlicher Treffer beweist keine Lücke. Vergleichen Sie allgemeine wiederkehrende Themen mit der von Ihrem Team bestätigten Abdeckung in einer separaten lokalen Checkliste. Es werden keine Auszüge, Fragen oder Ergebnisse übertragen."
+    }
   }
 }
