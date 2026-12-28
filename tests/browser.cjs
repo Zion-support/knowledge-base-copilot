@@ -13,6 +13,10 @@ const hubTargets={
  fr:site+'/zion-app-network/home-fr.html',
  de:site+'/zion-app-network/home-de.html'
 };
+const gapTargets={en:site+'/knowledge-gap-finder/','pt-BR':site+'/knowledge-gap-finder/pt/',es:site+'/knowledge-gap-finder/es/',fr:site+'/knowledge-gap-finder/fr/',de:site+'/knowledge-gap-finder/de/'};
+const readme=fs.readFileSync(path.join(__dirname,'..','README.md'),'utf8');
+assert(!/Zero-hallucination guardrails|Grounded answers with source citations|Slack\/Teams-ready deployment/.test(readme));
+for(const target of Object.values(gapTargets))assert(readme.includes(target));
 const long='receiving '+'x'.repeat(320)+' tail';
 const scenarios=[
  ['', '',-1,'',''],
@@ -33,12 +37,16 @@ async function run(){
   for(const width of [390,1366])for(const [lang,l] of Object.entries(data)){
    const page=await browser.newPage({viewport:{width,height:768}});
    const directory=site+'/zion-app-network/directory-'+l.directory+'.html';
-   const hubTarget=hubTargets[lang];
+   const hubTarget=hubTargets[lang],gapTarget=gapTargets[lang];
    const network=[];
    await page.route('**/*',r=>{
     const u=r.request().url();network.push(u);
     if(html[u])return r.fulfill({contentType:'text/html; charset=utf-8',body:html[u]});
     if(u===directory)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Directory fixture</h1></html>'});
+    if(u===gapTarget){
+     assert.equal(r.request().method(),'GET');assert.equal(r.request().postData(),null);
+     return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Gap checklist fixture</h1></html>'});
+    }
     if(u===hubTarget)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Network home fixture</h1></html>'});
     return r.abort();
    });
@@ -142,10 +150,40 @@ async function run(){
    const footer=page.locator('footer a');
    assert.equal(await page.locator(':focus').getAttribute('href'),hubTarget);
    assert.equal(await footer.first().getAttribute('hreflang'),lang==='en'?null:lang);
-   assert.deepEqual(await footer.evaluateAll(as=>as.map(a=>a.href)),[hubTarget,'https://github.com/Zion-support/knowledge-base-copilot',site+'/rag-forge/']);
+   assert.deepEqual(await footer.evaluateAll(as=>as.map(a=>a.href)),[hubTarget,'https://github.com/Zion-support/knowledge-base-copilot',site+'/rag-forge/',gapTarget]);
    await Promise.all([page.waitForURL(hubTarget),page.keyboard.press('Enter')]);
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
-   assert(network.every(x=>Object.hasOwn(html,x)||x===directory||x===hubTarget));
+   // Use a fresh exercise entry; the new handoff comes after every original focusable link.
+   await page.goto('about:blank');
+   assert.equal((await page.goto(url(l)+'#snippet-check')).status(),200);
+   await page.waitForFunction(()=>document.activeElement?.id==='snippet-check',undefined,{timeout:5000});
+   for(const id of ['kb','q','ask','directory-return']){
+    await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('id'),id);
+   }
+   for(const [k] of targets){
+    await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('hreflang'),k);
+   }
+   for(const href of [hubTarget,'https://github.com/Zion-support/knowledge-base-copilot',site+'/rag-forge/',gapTarget]){
+    await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),href);
+   }
+   const gapLink=page.locator('#gap-planning-link');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'gap-planning-link');
+   assert.equal(await gapLink.getAttribute('lang'),lang);
+   assert.equal(await gapLink.getAttribute('hreflang'),lang);
+   assert.equal(await gapLink.innerText(),l.gapHandoff.label);
+   assert.equal(await page.locator('#gap-handoff').innerText(),l.gapHandoff.label+'. '+l.gapHandoff.description);
+   assert.equal(await page.locator('#kb').inputValue(),'');
+   assert.equal(await page.locator('#q').inputValue(),'');
+   assert.equal(await page.locator('#out').innerText(),'');
+   await Promise.all([page.waitForURL(gapTarget),page.keyboard.press('Enter')]);
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   await page.goBack();
+   assert.equal(page.url(),url(l)+'#snippet-check');
+   assert.equal(await page.locator('#kb').inputValue(),'');
+   assert.equal(await page.locator('#q').inputValue(),'');
+   assert.equal(await page.locator('#out').innerText(),'');
+   assert(network.every(x=>Object.hasOwn(html,x)||x===directory||x===hubTarget||x===gapTarget));
+   console.log(lang+' '+width+'px: native gap checklist GET-only keyboard roundtrip, no transfer, empty source unchanged');
    console.log(lang+' '+width+'px: 11 matching cases, no network, native exercise '+lang+' → '+target+' focus/empty fields; one accessible exercise label; original header locale and same-language footer preserved');
    await page.close();
   }
