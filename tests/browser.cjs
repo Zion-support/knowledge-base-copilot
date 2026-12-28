@@ -29,7 +29,10 @@ const scenarios=[
  ['Notice: entrée.','entree',-1,'',''],
  [long,'receiving',1,'70',long.slice(0,300)],
  ['<case-note>Maintained service</case-note>','maintained',1,'70','<case-note>Maintained service</case-note>'],
- ['Test queue note.\n\n\nAnother note.','another',2,'70','Another note.']
+ ['Test queue note.\n\n\nAnother note.','another',2,'70','Another note.'],
+ ['A fictional planet.\n\nA fictional plant.','plan',1,'70','A fictional planet.'],
+ ['A fictional planet.\n\nA fictional plant.','plan plan plan plan',1,'95','A fictional planet.'],
+ ['x'.repeat(310)+' fictional planet.','plan',1,'70','x'.repeat(300)]
 ];
 async function run(){
  const browser=await chromium.launch();
@@ -59,6 +62,12 @@ async function run(){
    assert.equal(await page.locator('label[for=kb]').innerText(),l.copy[3]);
    assert.equal(await page.locator('label[for=q]').innerText(),l.copy[5]);
    assert.equal(await page.locator('#out').innerText(),'');
+   const method=page.locator('#match-method');
+   assert.equal(await method.count(),1);
+   assert.equal(await method.innerText(),l.methodNote);
+   assert.equal(await page.locator('#q').getAttribute('aria-describedby'),'match-method');
+   assert.equal(await page.locator('#ask').getAttribute('aria-describedby'),'match-method');
+   assert.equal(await page.locator('a').count(),14);
    assert.equal(await page.locator('#kb').inputValue(),'');
    assert.equal(await page.locator('#q').inputValue(),'');
    for(const id of ['kb','q','ask']){
@@ -184,7 +193,7 @@ async function run(){
    assert.equal(await page.locator('#out').innerText(),'');
    assert(network.every(x=>Object.hasOwn(html,x)||x===directory||x===hubTarget||x===gapTarget));
    console.log(lang+' '+width+'px: native gap checklist GET-only keyboard roundtrip, no transfer, empty source unchanged');
-   console.log(lang+' '+width+'px: 11 matching cases, no network, native exercise '+lang+' → '+target+' focus/empty fields; one accessible exercise label; original header locale and same-language footer preserved');
+   console.log(lang+' '+width+'px: 14 matching cases, no network, native exercise '+lang+' → '+target+' focus/empty fields; one accessible exercise label; original header locale and same-language footer preserved');
    await page.close();
   }
  }finally{await browser.close();}
