@@ -25,7 +25,8 @@
     "gapHandoff": {
       "label": "Review recurring support topics with Knowledge Gap Finder",
       "description": "A missing literal match is not proof of a gap. Compare generic recurring topics with coverage confirmed by your team in a separate local checklist. No snippets, questions or results are transferred."
-    }
+    },
+    "methodNote": "The search counts space-separated query terms longer than three characters as case-insensitive substrings, including repeated terms. Fictional example: “plan” matches “planet” and scores 70%; repeating “plan” four times can score 95% for the same excerpt. Ties keep the first snippet; only the first 300 characters are shown, so the matched text may be outside the visible excerpt. Check the complete original manually; the score is not confidence or citation evidence."
   },
   "pt-BR": {
     "route": "pt-br",
@@ -53,7 +54,8 @@
     "gapHandoff": {
       "label": "Revisar temas recorrentes com a ferramenta de lacunas",
       "description": "A falta de correspondência literal não comprova uma lacuna. Compare temas recorrentes genéricos com a cobertura confirmada pela sua equipe em uma lista de verificação local separada. Nenhum trecho, pergunta ou resultado é transferido."
-    }
+    },
+    "methodNote": "A busca conta termos da pergunta separados por espaços com mais de três caracteres como trechos de texto, sem distinguir maiúsculas e minúsculas e incluindo repetições. Exemplo fictício: “plan” corresponde a “planet” e recebe 70%; repetir “plan” quatro vezes pode gerar 95% para o mesmo trecho. Em caso de empate, fica o primeiro trecho; são exibidos apenas os primeiros 300 caracteres, por isso o texto correspondente pode estar fora da parte visível. Confira o original completo manualmente; o índice não mede confiança nem comprova uma citação."
   },
   "es": {
     "route": "es",
@@ -81,7 +83,8 @@
     "gapHandoff": {
       "label": "Revisar temas recurrentes con la herramienta de brechas",
       "description": "La falta de coincidencia literal no demuestra una brecha. Compara temas recurrentes genéricos con la cobertura confirmada por tu equipo en una lista de verificación local independiente. No se transfieren fragmentos, preguntas ni resultados."
-    }
+    },
+    "methodNote": "La búsqueda cuenta términos de la pregunta separados por espacios con más de tres caracteres como subcadenas, sin distinguir mayúsculas de minúsculas e incluyendo repeticiones. Ejemplo ficticio: “plan” coincide con “planet” y obtiene 70%; repetir “plan” cuatro veces puede dar 95% para el mismo fragmento. En caso de empate, conserva el primer fragmento; solo muestra los primeros 300 caracteres, así que la coincidencia puede estar fuera de la parte visible. Compruebe manualmente el original completo; el índice no mide confianza ni demuestra una cita."
   },
   "fr": {
     "route": "fr",
@@ -109,7 +112,8 @@
     "gapHandoff": {
       "label": "Examiner les sujets récurrents avec l’outil de repérage des lacunes",
       "description": "L’absence de correspondance littérale ne prouve pas une lacune. Comparez des sujets récurrents génériques à la couverture confirmée par votre équipe dans une liste de vérification locale distincte. Aucun extrait, aucune question ni aucun résultat n’est transféré."
-    }
+    },
+    "methodNote": "La recherche compte les termes de la question séparés par des espaces et de plus de trois caractères comme des sous-chaînes, sans distinction de casse et en comptant les répétitions. Exemple fictif : « plan » correspond à « planet » et donne 70 % ; répéter « plan » quatre fois peut donner 95 % pour le même extrait. En cas d’égalité, le premier extrait est retenu ; seuls les 300 premiers caractères sont affichés, et la correspondance peut se trouver hors de la partie visible. Vérifiez manuellement l’original complet ; le score ne mesure pas la confiance et ne valide pas une citation."
   },
   "de": {
     "route": "de",
@@ -137,6 +141,7 @@
     "gapHandoff": {
       "label": "Wiederkehrende Themen mit der Lückenprüfung prüfen",
       "description": "Ein fehlender wörtlicher Treffer beweist keine Lücke. Vergleichen Sie allgemeine wiederkehrende Themen mit der von Ihrem Team bestätigten Abdeckung in einer separaten lokalen Checkliste. Es werden keine Auszüge, Fragen oder Ergebnisse übertragen."
-    }
+    },
+    "methodNote": "Die Suche zählt durch Leerraum getrennte Begriffe der Frage mit mehr als drei Zeichen als Teilzeichenfolgen, ohne Groß- und Kleinschreibung zu unterscheiden und einschließlich Wiederholungen. Fiktives Beispiel: „plan“ trifft auf „planet“ und ergibt 70 %; viermal „plan“ kann für denselben Auszug 95 % ergeben. Bei Gleichstand bleibt der erste Auszug; nur die ersten 300 Zeichen werden angezeigt, sodass der Treffer außerhalb des sichtbaren Auszugs liegen kann. Prüfen Sie das vollständige Original manuell; der Wert misst kein Vertrauen und belegt kein Zitat."
   }
 }
